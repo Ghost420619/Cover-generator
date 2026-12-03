@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f7f8fb" />
+<title>Folio — Cover Page Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=DM+Sans:opsz,wght@9..40,400..700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400..700&family=Noto+Serif+Bengali:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cover-studio.css">
+<link rel="stylesheet" href="cover-templates.css">
+</head>
+<body>
+<a class="skip-link" href="#panel-content">Skip to form</a>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 7 5 5-5 5"/><path d="M20 12H10a6 6 0 0 0 0 12"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="m21 3-9.5 9.5a5 5 0 0 1-7 0L3 11"/><path d="M16 21h5v-5"/><path d="m21 21-3-3"/><path d="M3 4l3 3"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.3A8.5 8.5 0 0 1 8.7 4a8.5 8.5 0 1 0 11.3 11.3Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="9" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v4h16v-4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5"/></symbol>
+</svg>
+
+<header class="topbar" data-od-id="app-header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 30 34" fill="none"><path d="M4 2h14l8 8v22H4z" stroke="currentColor" stroke-width="1.6"/><path d="M18 2v9h8" stroke="currentColor" stroke-width="1.6"/><path d="M9 18h12M9 23h8" stroke="currentColor" stroke-width="1.4" opacity=".45"/><circle cx="9" cy="12" r="2.2" fill="var(--accent)"/></svg>
+    </span>
+    <span class="brand-copy"><strong>Folio</strong><span>Cover Studio</span></span>
+  </div>
+
+  <div class="top-actions">
+    <div class="history-group" role="group" aria-label="History">
+      <button type="button" class="icon-btn" id="undoBtn" aria-label="Undo" title="Undo · Ctrl+Z" disabled><svg><use href="#i-undo"/></svg></button>
+      <button type="button" class="icon-btn" id="redoBtn" aria-label="Redo" title="Redo · Ctrl+Shift+Z" disabled><svg><use href="#i-redo"/></svg></button>
+    </div>
+    <button type="button" class="ghost-btn shuffle-btn" id="shuffleBtn" title="Randomize the design">
+      <svg><use href="#i-shuffle"/></svg><span data-i18n="shuffle">Shuffle</span>
+    </button>
+    <span class="top-divider" aria-hidden="true"></span>
+    <button type="button" class="lang-btn" id="langBtn" aria-label="Switch language" title="English / বাংলা"><span id="langLabel">বাংলা</span></button>
+    <button type="button" class="icon-btn" id="uiThemeBtn" aria-label="Switch to dark interface" title="Switch interface theme"><svg><use href="#i-moon"/></svg></button>
+    <div class="export-wrap">
+      <button type="button" class="btn btn-primary" id="exportBtn" aria-haspopup="menu" aria-expanded="false">
+        <svg><use href="#i-download"/></svg><span data-i18n="export">Export</span><svg class="chev"><use href="#i-chevron"/></svg>
+      </button>
+      <div class="menu" id="exportMenu" role="menu" hidden>
+        <div class="menu-head"><span data-i18n="download">Download</span><small data-i18n="localOnly">Stays on your device</small></div>
+        <button type="button" role="menuitem" data-export="pdf"><span class="file-badge">PDF</span><span><strong data-i18n="exportPdf">Print-ready PDF</strong><em data-i18n="exportPdfHint">A4 · exact preview</em></span></button>
+        <button type="button" role="menuitem" data-export="png"><span class="file-badge">PNG</span><span><strong data-i18n="exportPng">High-resolution PNG</strong><em data-i18n="exportPngHint">2.5× · transparent-free</em></span></button>
+        <button type="button" role="menuitem" data-export="docx"><span class="file-badge">DOCX</span><span><strong data-i18n="exportDocx">Editable Word file</strong><em data-i18n="exportDocxHint">Text version, ready to edit</em></span></button>
+        <div class="menu-rule"></div>
+        <button type="button" role="menuitem" data-export="print"><svg class="menu-icon"><use href="#i-print"/></svg><span><strong data-i18n="print">Print preview</strong><em data-i18n="printHint">Open the browser print dialog</em></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-switch" role="tablist" aria-label="Mobile view">
+  <button type="button" role="tab" aria-selected="true" data-view="edit"><span data-i18n="edit">Edit</span></button>
+  <button type="button" role="tab" aria-selected="false" data-view="preview"><span data-i18n="preview">Preview</span></button>
+</div>
+
+<main class="workspace">
+  <section class="panel" aria-label="Cover editor" data-od-id="editor-panel">
+    <div class="panel-tabs" role="tablist" aria-label="Editor sections">
+      <button type="button" role="tab" aria-selected="true" aria-controls="panel-content" id="tab-content" data-tab="content"><span data-i18n="content">Content</span></button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="panel-design" id="tab-design" data-tab="design" tabindex="-1"><span data-i18n="design">Design</span></button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="panel-extras" id="tab-extras" data-tab="extras" tabindex="-1"><span data-i18n="extras">Extras</span></button>
+    </div>
+
+    <div class="panel-scroll" id="panelScroll">
+      <div class="tab-panel" id="panel-content" role="tabpanel" aria-labelledby="tab-content">
+        <div class="panel-intro">
+          <p class="eyebrow" data-i18n="document">Document</p>
+          <h1 data-i18n="coverDetails">Cover details</h1>
+          <p data-i18n="coverHint">Fill in the brief. The page composes itself on the right.</p>
+        </div>
+
+        <section class="form-section" aria-labelledby="sec-document">
+          <div class="section-heading"><h2 id="sec-document" data-i18n="theDocument">The document</h2><span class="section-rule"></span></div>
+          <div class="field">
+            <label for="docType" data-i18n="documentType">Document type</label>
+            <select class="input select" id="docType" data-bind="docType"></select>
+          </div>
+          <div class="field">
+            <label for="title" data-i18n="title">Title</label>
+            <textarea class="input textarea" id="title" rows="2" data-bind="fields.title" data-i18n-ph="titlePlaceholder" placeholder="e.g. Comparative Analysis of Sorting Algorithms"></textarea>
+          </div>
+          <div class="field">
+            <label for="subtitle"><span data-i18n="subtitle">Subtitle</span><span class="optional" data-i18n="optional">optional</span></label>
+            <input class="input" id="subtitle" data-bind="fields.subtitle" data-i18n-ph="subtitlePlaceholder" placeholder="A short supporting line">
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="date" data-i18n="date">Date of submission</label>
+              <input class="input" type="date" id="date" data-bind="fields.date">
+            </div>
+            <div class="field">
+              <label for="semester" data-i18n="semester">Semester / term</label>
+              <input class="input" id="semester" data-bind="fields.semester" data-i18n-ph="semesterPlaceholder" placeholder="Fall 2026">
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="sec-course">
+          <div class="section-heading"><h2 id="sec-course" data-i18n="course">Course</h2><span class="section-rule"></span></div>
+          <div class="field-grid narrow-wide">
+            <div class="field">
+              <label for="courseId" data-i18n="courseId">Course ID</label>
+              <input class="input" id="courseId" data-bind="fields.courseId" placeholder="CSE 2204">
+            </div>
+            <div class="field">
+              <label for="courseName" data-i18n="courseName">Course name</label>
+              <input class="input" id="courseName" data-bind="fields.courseName" placeholder="Data Structures & Algorithms">
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="sec-logo">
+          <div class="section-heading"><h2 id="sec-logo" data-i18n="logo">University logo</h2><span class="section-rule"></span></div>
+          <div class="upload-zone" id="logoDrop" tabindex="0" role="button" aria-label="Upload university logo">
+            <input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+            <span class="upload-icon"><svg><use href="#i-upload"/></svg></span>
+            <span class="upload-copy"><strong data-i18n="uploadLogo">Drop a logo or browse</strong><small data-i18n="logoHint">Download your university's logo, then add it here · PNG, JPG, WebP, SVG</small></span>
+          </div>
+          <div class="logo-controls" id="logoControls" hidden>
+            <div class="logo-preview-row">
+              <span class="logo-thumb"><img id="logoThumb" alt="Uploaded logo preview"></span>
+              <div class="logo-meta"><strong id="logoName">logo.png</strong><span data-i18n="localOnly">Stays on your device</span></div>
+              <button type="button" class="icon-btn danger" id="removeLogoBtn" aria-label="Remove logo"><svg><use href="#i-trash"/></svg></button>
+            </div>
+            <div class="range-field">
+              <label for="logoSize"><span data-i18n="logoSize">Logo size</span><output id="logoSizeOut">76 px</output></label>
+              <input type="range" id="logoSize" min="40" max="140" step="4" data-bind="logoSize">
+            </div>
+            <div class="field">
+              <label data-i18n="logoPosition">Logo position</label>
+              <div class="segment segment-sm" data-set-group="logoPos" role="group" aria-label="Logo position">
+                <button type="button" data-set="logoPos" data-value="left" data-i18n="left">Left</button>
+                <button type="button" data-set="logoPos" data-value="center" data-i18n="center">Center</button>
+                <button type="button" data-set="logoPos" data-value="right" data-i18n="right">Right</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="sec-institution">
+          <div class="section-heading"><h2 id="sec-institution" data-i18n="institution">Institution</h2><span class="section-rule"></span></div>
+          <div class="field">
+            <label for="university" data-i18n="university">University name</label>
+            <input class="input" id="university" data-bind="fields.university" placeholder="Northfield University">
+          </div>
+          <div class="field">
+            <label for="department" data-i18n="department">Department</label>
+            <input class="input" id="department" data-bind="fields.department" placeholder="Department of Computer Science & Engineering">
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="sec-by">
+          <div class="section-heading">
+            <h2 id="sec-by" data-i18n="submittedBy">Submitted by</h2>
+            <div class="segment segment-sm" data-set-group="submitMode" role="group" aria-label="Submitter mode">
+              <button type="button" data-set="submitMode" data-value="single" data-i18n="single">Single</button>
+              <button type="button" data-set="submitMode" data-value="group" data-i18n="group">Group</button>
+            </div>
+          </div>
+
+          <div id="singleSubmitter">
+            <div class="field">
+              <label for="submitterName" data-i18n="fullName">Full name</label>
+              <input class="input" id="submitterName" data-bind="fields.submitterName" placeholder="Ayaan Rahman">
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="submitterId" data-i18n="studentId">Student ID</label>
+                <input class="input" id="submitterId" data-bind="fields.submitterId" placeholder="2021-1-60-042">
+              </div>
+              <div class="field">
+                <label for="batch" data-i18n="batch">Batch / section</label>
+                <input class="input" id="batch" data-bind="fields.batch" placeholder="CSE 60">
+              </div>
+            </div>
+          </div>
+
+          <div id="groupSubmitter" hidden>
+            <div class="member-list-head">
+              <span class="mini-label" data-i18n="members">Group members</span>
+              <button type="button" class="add-btn" id="addMemberBtn"><svg><use href="#i-plus"/></svg><span data-i18n="addMember">Add member</span></button>
+            </div>
+            <div class="member-list" id="memberList"></div>
+            <div class="field mt-14">
+              <label data-i18n="memberLayout">Layout on the cover</label>
+              <div class="segment segment-sm" data-set-group="memberLayout" role="group" aria-label="Member layout">
+                <button type="button" data-set="memberLayout" data-value="table" data-i18n="layoutTable">Table</button>
+                <button type="button" data-set="memberLayout" data-value="list" data-i18n="layoutList">List</button>
+                <button type="button" data-set="memberLayout" data-value="card" data-i18n="layoutCards">Cards</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="sec-to">
+          <div class="section-heading"><h2 id="sec-to" data-i18n="submittedTo">Submitted to</h2><span class="section-rule"></span></div>
+          <div class="field">
+            <label for="instructor" data-i18n="instructor">Instructor / supervisor</label>
+            <input class="input" id="instructor" data-bind="fields.instructor" placeholder="Dr. Farhana Ahmed">
+          </div>
+          <div class="field">
+            <label for="designation" data-i18n="designation">Designation</label>
+            <input class="input" id="designation" data-bind="fields.designation" placeholder="Associate Professor">
+          </div>
+          <div class="field">
+            <label for="instructorDept" data-i18n="instructorDept">Department / affiliation</label>
+            <input class="input" id="instructorDept" data-bind="fields.instructorDept" placeholder="Department of Computer Science & Engineering">
+          </div>
+        </section>
+
+        <section class="form-section lab-only" id="labFields" aria-labelledby="sec-lab">
+          <div class="section-heading"><h2 id="sec-lab" data-i18n="labDetails">Lab details</h2><span class="tag-chip" data-i18n="labReport">Lab report</span></div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="expNo" data-i18n="experimentNo">Experiment no.</label>
+              <input class="input" id="expNo" data-bind="fields.expNo" placeholder="03">
+            </div>
+            <div class="field">
+              <label for="labPartner" data-i18n="labPartner">Lab partner</label>
+              <input class="input" id="labPartner" data-bind="fields.labPartner" placeholder="Nusrat Jahan">
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="tab-panel" id="panel-design" role="tabpanel" aria-labelledby="tab-design" hidden>
+        <div class="panel-intro">
+          <p class="eyebrow" data-i18n="visualDirection">Visual direction</p>
+          <h1 data-i18n="designStudio">Design studio</h1>
+          <p data-i18n="designHint">Pick a structure, then tune the voice of the page.</p>
+        </div>
+
+        <section class="form-section" aria-labelledby="sec-template">
+          <div class="section-heading"><h2 id="sec-template" data-i18n="template">Template</h2><span class="current-value" id="templateName">Classic Border</span></div>
+          <div class="template-grid" id="templateGrid" data-od-id="template-gallery" role="listbox" aria-label="Cover templates"></div>
+        </section>
+
+        <section class="form-section" aria-labelledby="sec-color">
+          <div class="section-heading"><h2 id="sec-color" data-i18n="colorTheme">Color theme</h2><span class="current-value" id="themeName">Navy</span></div>
+          <div class="swatch-grid" id="swatchGrid" role="group" aria-label="Color themes"></div>
+          <div class="custom-color-row">
+            <label class="custom-color" for="customColor">
+              <input type="color" id="customColor" value="#1e3a5f" aria-label="Custom accent color">
+              <span class="color-well" aria-hidden="true"></span>
+              <span><strong data-i18n="customColor">Custom color</strong><small data-i18n="customColorHint">Pick any accent</small></span>
+            </label>
+            <span class="current-value" id="customColorValue">#1E3A5F</span>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="sec-type">
+          <div class="section-heading"><h2 id="sec-type" data-i18n="typography">Typography</h2><span class="section-rule"></span></div>
+          <div class="field">
+            <label for="fontPair" data-i18n="fontPairing">Font pairing</label>
+            <select class="input select" id="fontPair" data-bind="fontPair"></select>
+          </div>
+          <div class="type-specimen" aria-hidden="true">
+            <span class="specimen-display" id="specimenDisplay">Aa</span>
+            <span class="specimen-copy"><strong id="specimenName">Source Serif · Instrument Sans</strong><small id="specimenLine">Scholarly, warm, and quietly confident.</small></span>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="sec-layout">
+          <div class="section-heading"><h2 id="sec-layout" data-i18n="layout">Layout</h2><span class="section-rule"></span></div>
+          <div class="field">
+            <label data-i18n="borderStyle">Border style</label>
+            <div class="segment segment-grid" data-set-group="border" role="group" aria-label="Border style">
+              <button type="button" data-set="border" data-value="none" data-i18n="borderNone">None</button>
+              <button type="button" data-set="border" data-value="single" data-i18n="borderSingle">Single</button>
+              <button type="button" data-set="border" data-value="double" data-i18n="borderDouble">Double</button>
+              <button type="button" data-set="border" data-value="ornamental" data-i18n="ornamental">Ornamental</button>
+            </div>
+          </div>
+          <div class="field">
+            <label data-i18n="spacing">Spacing</label>
+            <div class="segment" data-set-group="density" role="group" aria-label="Spacing density">
+              <button type="button" data-set="density" data-value="compact" data-i18n="compact">Compact</button>
+              <button type="button" data-set="density" data-value="balanced" data-i18n="balanced">Balanced</button>
+              <button type="button" data-set="density" data-value="airy" data-i18n="airy">Airy</button>
+            </div>
+          </div>
+          <div class="field">
+            <label data-i18n="textAlignment">Text alignment</label>
+            <div class="segment" data-set-group="align" role="group" aria-label="Text alignment">
+              <button type="button" data-set="align" data-value="left" data-i18n="alignLeft">Left</button>
+              <button type="button" data-set="align" data-value="center" data-i18n="alignCenter">Center</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="sec-finish">
+          <div class="section-heading"><h2 id="sec-finish" data-i18n="finishingTouches">Finishing touches</h2><span class="section-rule"></span></div>
+          <label class="switch-row" for="showWatermark">
+            <span><strong data-i18n="watermark">Watermark</strong><small data-i18n="watermarkHint">A faint mark across the page</small></span>
+            <input type="checkbox" id="showWatermark" data-bind="showWatermark"><span class="switch" aria-hidden="true"></span>
+          </label>
+          <div class="field compact-field" id="watermarkField">
+            <label for="watermarkText" data-i18n="watermarkText">Watermark text</label>
+            <input class="input" id="watermarkText" data-bind="watermarkText" placeholder="DRAFT">
+          </div>
+          <label class="switch-row" for="showQR">
+            <span><strong data-i18n="qrCode">QR code</strong><small data-i18n="qrHint">Generated locally from the cover details</small></span>
+            <input type="checkbox" id="showQR" data-bind="showQR"><span class="switch" aria-hidden="true"></span>
+          </label>
+          <div class="field compact-field" id="qrField">
+            <label for="qrText"><span data-i18n="qrContent">QR content</span><span class="optional" data-i18n="optional">optional</span></label>
+            <input class="input" id="qrText" data-bind="qrText" data-i18n-ph="qrPlaceholder" placeholder="Auto · institution, document, submitter">
+          </div>
+        </section>
+      </div>
+
+      <div class="tab-panel" id="panel-extras" role="tabpanel" aria-labelledby="tab-extras" hidden>
+        <div class="panel-intro">
+          <p class="eyebrow" data-i18n="workflow">Workflow</p>
+          <h1 data-i18n="extrasTitle">Finishing desk</h1>
+          <p data-i18n="extrasHint">Reuse details, stitch a document, and take the page with you.</p>
+        </div>
+
+        <section class="form-section" aria-labelledby="sec-profiles">
+          <div class="section-heading"><h2 id="sec-profiles" data-i18n="profiles">Saved profiles</h2><span class="current-value" id="profileCount">0</span></div>
+          <p class="section-note" data-i18n="profilesHint">Keep institution, course, and people details ready for the next submission.</p>
+          <div class="field">
+            <label for="profileSelect" data-i18n="savedProfiles">Your profiles</label>
+            <select class="input select" id="profileSelect"></select>
+          </div>
+          <div class="button-row">
+            <button type="button" class="btn btn-secondary btn-grow" id="loadProfileBtn"><svg><use href="#i-check"/></svg><span data-i18n="loadProfile">Load profile</span></button>
+            <button type="button" class="icon-btn danger" id="deleteProfileBtn" aria-label="Delete profile"><svg><use href="#i-trash"/></svg></button>
+          </div>
+          <div class="field mt-10">
+            <label for="profileName" data-i18n="profileName">Profile name</label>
+            <input class="input" id="profileName" autocomplete="off" data-i18n-ph="profileNamePlaceholder" placeholder="e.g. CSE 2204 · Fall 2026">
+          </div>
+          <button type="button" class="btn btn-quiet btn-block mt-10" id="saveProfileBtn"><svg><use href="#i-plus"/></svg><span data-i18n="saveProfile">Save current details</span></button>
+        </section>
+
+        <section class="form-section" aria-labelledby="sec-file">
+          <div class="section-heading"><h2 id="sec-file" data-i18n="fileExport">File &amp; export</h2><span class="section-rule"></span></div>
+          <div class="field">
+            <label for="fileNameBottom" data-i18n="fileName">File name</label>
+            <div class="file-name-control">
+              <input class="input mono" id="fileNameBottom" aria-label="File name">
+              <span>.pdf</span>
+            </div>
+          </div>
+          <div class="export-list">
+            <button type="button" class="export-row" data-export="pdf"><span class="file-badge">PDF</span><span><strong data-i18n="exportPdf">Print-ready PDF</strong><em data-i18n="exportPdfHint">A4 · exact preview</em></span><svg class="row-arrow"><use href="#i-download"/></svg></button>
+            <button type="button" class="export-row" data-export="png"><span class="file-badge">PNG</span><span><strong data-i18n="exportPng">High-resolution PNG</strong><em data-i18n="exportPngHint">2.5× · transparent-free</em></span><svg class="row-arrow"><use href="#i-download"/></svg></button>
+            <button type="button" class="export-row" data-export="docx"><span class="file-badge">DOCX</span><span><strong data-i18n="exportDocx">Editable Word file</strong><em data-i18n="exportDocxHint">Text version, ready to edit</em></span><svg class="row-arrow"><use href="#i-download"/></svg></button>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="sec-stitch">
+          <div class="section-heading"><h2 id="sec-stitch" data-i18n="stitch">Stitch a PDF</h2><span class="section-rule"></span></div>
+          <p class="section-note" data-i18n="stitchHint">Attach your existing report. The cover is placed first, then the original pages follow.</p>
+          <div class="upload-zone upload-zone-compact" id="pdfDrop" tabindex="0" role="button" aria-label="Attach a PDF to stitch">
+            <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden>
+            <span class="upload-icon"><svg><use href="#i-file"/></svg></span>
+            <span class="upload-copy"><strong data-i18n="attachPdf">Attach an existing PDF</strong><small data-i18n="attachPdfHint">Read locally · never uploaded</small></span>
+          </div>
+          <div class="stitch-file" id="stitchInfo" hidden>
+            <span class="file-badge">PDF</span>
+            <span class="stitch-name"><strong id="stitchName"></strong><small id="stitchPages"></small></span>
+            <button type="button" class="icon-btn danger" id="removeStitchBtn" aria-label="Remove attached PDF"><svg><use href="#i-x"/></svg></button>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="sec-workspace">
+          <div class="section-heading"><h2 id="sec-workspace" data-i18n="workspace">Workspace</h2><span class="section-rule"></span></div>
+          <div class="button-stack">
+            <button type="button" class="btn btn-secondary btn-block" id="sampleBtn"><svg><use href="#i-page"/></svg><span data-i18n="loadSample">Load sample cover</span></button>
+            <button type="button" class="btn btn-quiet btn-block" id="newCoverBtn"><svg><use href="#i-trash"/></svg><span data-i18n="newCover">Start a blank cover</span></button>
+          </div>
+          <div class="privacy-note"><svg><use href="#i-lock"/></svg><p data-i18n="privacyNote">Your logo, profiles, and document details never leave this browser.</p></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="panel-foot">
+      <span class="save-state"><i></i><span id="saveStatus" data-i18n="savedLocally">Saved locally</span></span>
+      <button type="button" class="text-btn" id="helpBtn" aria-label="Keyboard shortcuts">?</button>
+    </div>
+  </section>
+
+  <section class="preview-pane" id="previewPane" aria-label="A4 preview" data-od-id="cover-preview">
+    <div class="preview-top">
+      <div class="preview-meta">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="doc-badge" id="previewType">Lab Report</span>
+        <span class="preview-sep" aria-hidden="true"></span>
+        <span class="paper-size">A4 · 210 × 297 mm</span>
+      </div>
+      <div class="preview-actions">
+        <span class="page-count" id="pageCount">1 page</span>
+        <button type="button" class="fit-btn" id="fitBtn" title="Scale the page to fit"><span data-i18n="fit">Fit</span><strong id="zoomValue">100%</strong></button>
+      </div>
+    </div>
+
+    <div class="preview-stage" id="previewStage">
+      <div class="sheet-scale" id="sheetScale">
+        <article class="cover tpl-classic density-balanced align-center logo-center border-double" id="coverPage" aria-label="Cover page preview"></article>
+      </div>
+    </div>
+
+    <div class="preview-foot">
+      <div class="file-chip">
+        <label for="fileName" data-i18n="file">File</label>
+        <div class="file-name-inline">
+          <input id="fileName" spellcheck="false" aria-label="File name">
+          <span id="fileExt">.pdf</span>
+        </div>
+        <button type="button" class="auto-name" id="autoNameBtn" title="Regenerate file name" aria-label="Regenerate file name">AUTO</button>
+      </div>
+      <div class="preview-note"><svg><use href="#i-lock"/></svg><span data-i18n="previewNote">Nothing uploaded</span></div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="busy" id="busy" hidden><span class="spinner" aria-hidden="true"></span><span id="busyLabel">Preparing your file…</span></div>
+<div class="dialog-backdrop" id="helpDialog" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="dialog-head"><h2 id="helpTitle" data-i18n="shortcuts">Keyboard shortcuts</h2><button type="button" class="icon-btn" id="helpClose" aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+    <dl class="shortcut-list">
+      <div><dt>⌘ / Ctrl + Z</dt><dd data-i18n="undo">Undo</dd></div>
+      <div><dt>⌘ / Ctrl + ⇧ + Z</dt><dd data-i18n="redo">Redo</dd></div>
+      <div><dt>⌘ / Ctrl + P</dt><dd data-i18n="print">Print</dd></div>
+      <div><dt>Esc</dt><dd data-i18n="closeMenus">Close menus</dd></div>
+    </dl>
+    <p class="dialog-note" data-i18n="privacyNote">Your logo, profiles, and document details never leave this browser.</p>
+    <button type="button" class="btn btn-primary btn-block" id="helpDone" data-i18n="done">Done</button>
+  </div>
+</div>
+
+<script src="default-logo.js"></script>
+<script src="cover-templates.js"></script>
+<script src="cover-app.js"></script>
+</body>
+</html>
